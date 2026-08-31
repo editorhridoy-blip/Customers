@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>চিত্র গ্যালারী | Business Manager</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f5f5f7;color:#171717}
+header{background:#111;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:5}
+.brand b{font-size:24px}.brand small{display:block;color:#c9a96a;margin-top:3px}
+button,.btn{border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:700}.gold{background:#c9a96a;color:#111}.dark{background:#222;color:#fff}.danger{background:#b42318;color:#fff}
+.wrap{max-width:1250px;margin:auto;padding:22px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px #0000000d}.card small{color:#777}.card strong{display:block;font-size:25px;margin-top:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}nav button{background:#fff;border:1px solid #ddd}.active{background:#111!important;color:#fff}
+section{display:none}.show{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select,.form input,.form select,.form textarea{padding:11px;border:1px solid #ddd;border-radius:8px;width:100%;background:#fff}.toolbar input{max-width:350px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form{background:#fff;padding:18px;border-radius:14px;box-shadow:0 2px 10px #0000000d}.form h3{margin-top:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{padding:11px;border-bottom:1px solid #eee;text-align:left;font-size:14px}th{background:#171717;color:#fff}.pill{padding:5px 8px;border-radius:20px;background:#eee;font-size:12px}.actions button{padding:7px;margin:2px}
+.memo{background:#fff;padding:30px;max-width:850px;margin:auto}.memo-head{text-align:center;border-bottom:2px solid #111;padding-bottom:15px}.memo-head h1{margin:0}.memo-head p{margin:5px}.memo-info{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px 0}.totals{margin-left:auto;max-width:330px}.totals div{display:flex;justify-content:space-between;padding:6px}.grand{font-size:20px;font-weight:bold;border-top:2px solid #111}.empty{text-align:center;padding:35px;color:#777}
+@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.grid,.row{grid-template-columns:1fr}.memo-info{grid-template-columns:1fr}header{position:static}.wrap{padding:12px}table{display:block;overflow-x:auto;white-space:nowrap}}
+@media print{header,nav,.no-print{display:none!important}body{background:#fff}.wrap{padding:0}.memo{box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>চিত্র গ্যালারী</b><small>PHOTOGRAPHY & CINEMATOGRAPHY</small></div><button class="gold" onclick="showTab('customers')">+ নতুন কাস্টমার</button></header>
+<div class="wrap">
+<nav>
+<button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+<button onclick="showTab('customers',this)">Customers</button>
+<button onclick="showTab('events',this)">Events</button>
+<button onclick="showTab('payments',this)">Payments</button>
+<button onclick="showTab('memo',this)">Customer Memo</button>
+<button onclick="showTab('reports',this)">Reports</button>
+</nav>
+
+<section id="dashboard" class="show">
+<div class="cards">
+<div class="card"><small>মোট কাস্টমার</small><strong id="cCount">0</strong></div>
+<div class="card"><small>মোট ইভেন্ট</small><strong id="eCount">0</strong></div>
+<div class="card"><small>মোট প্যাকেজ মূল্য</small><strong id="total">৳0</strong></div>
+<div class="card"><small>মোট বকেয়া</small><strong id="due">৳0</strong></div>
+</div>
+<div class="form" style="margin-top:15px"><h3>সাম্প্রতিক বুকিং</h3><div id="recent"></div></div>
+</section>
+
+<section id="customers">
+<div class="grid">
+<div class="form"><h3>Customer Entry</h3>
+<div class="row">
+<div class="field"><label>Customer Name</label><input id="name"></div>
+<div class="field"><label>Phone Number</label><input id="phone"></div>
+<div class="field"><label>Address</label><input id="address"></div>
+<div class="field"><label>Event Type</label><select id="type"><option>Wedding</option><option>Holud</option><option>Reception</option><option>Pre-Wedding</option><option>Post-Wedding</option><option>Birthday</option><option>Other</option></select></div>
+<div class="field"><label>Event Date</label><input id="date" type="date"></div>
+<div class="field"><label>Venue</label><input id="venue"></div>
+<div class="field"><label>Package</label><input id="package" placeholder="e.g. Premium Package"></div>
+<div class="field"><label>Package Price (BDT)</label><input id="price" type="number" min="0"></div>
+<div class="field"><label>Advance Paid (BDT)</label><input id="paid" type="number" min="0"></div>
+<div class="field"><label>Status</label><select id="status"><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div>
+<div class="field full"><label>Notes</label><textarea id="notes" rows="3"></textarea></div>
+</div><button class="gold" onclick="saveCustomer()">Save Customer</button> <button class="dark" onclick="clearForm()">Clear</button>
+</div>
+<div class="form"><h3>Customer List</h3><input id="search" oninput="renderCustomers()" placeholder="নাম / ফোন / Memo No. দিয়ে খুঁজুন"><div id="customerList" style="margin-top:12px"></div></div>
+</div>
+</section>
+
+<section id="events">
+<div class="form"><h3>Event List</h3><div class="toolbar"><input id="eventSearch" oninput="renderEvents()" placeholder="ইভেন্ট খুঁজুন"><select id="eventStatus" onchange="renderEvents()"><option value="">সব Status</option><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div><div id="eventList"></div></div>
+</section>
+
+<section id="payments">
+<div class="form"><h3>Payment History</h3><p>প্রতিটি কাস্টমারের Advance ও Due হিসাব Customer List থেকে দেখা যাবে। নতুন পেমেন্ট যোগ করতে কাস্টমারের <b>Payment</b> অপশন ব্যবহার করুন।</p><div id="paymentList"></div></div>
+</section>
+
+<section id="memo">
+<div class="form no-print"><h3>Customer Memo</h3><select id="memoSelect" onchange="renderMemo()"></select> <button class="gold" onclick="window.print()">Print / Save PDF</button></div>
+<div id="memoBox" style="margin-top:15px"></div>
+</section>
+
+<section id="reports">
+<div class="cards"><div class="card"><small>মোট Paid</small><strong id="rPaid">৳0</strong></div><div class="card"><small>মোট Due</small><strong id="rDue">৳0</strong></div><div class="card"><small>Completed</small><strong id="rCompleted">0</strong></div><div class="card"><small>Confirmed</small><strong id="rConfirmed">0</strong></div></div>
+<div class="form" style="margin-top:15px"><h3>ব্যবসার সারাংশ</h3><div id="reportText"></div></div>
+</section>
+</div>
+
+<script>
+let customers=JSON.parse(localStorage.getItem('chitro_customers')||'[]'), editing=null, selectedMemo=null;
+const money=n=>'৳'+Number(n||0).toLocaleString('en-IN');
+function save(){localStorage.setItem('chitro_customers',JSON.stringify(customers));refresh();}
+function id(){return Date.now().toString(36).toUpperCase()}
+function saveCustomer(){
+ let p=+price.value||0,a=+paid.value||0;
+ if(!name.value.trim()||!phone.value.trim()){alert('Customer Name ও Phone Number দিন।');return}
+ let obj={id:editing||id(),name:name.value.trim(),phone:phone.value.trim(),address:address.value, type:type.value,date:date.value,venue:venue.value,package:package.value,price:p,paid:a,status:status.value,notes:notes.value,created:new Date().toISOString(),payments:[]};
+ if(editing){let old=customers.find(x=>x.id===editing);obj.payments=old?.payments||[];customers=customers.map(x=>x.id===editing?obj:x)}
+ else {obj.payments=[{date:new Date().toISOString().slice(0,10),amount:a,note:'Initial Advance'}].filter(x=>x.amount>0);customers.unshift(obj)}
+ editing=null;clearForm();save();showTab('customers');
+}
+function clearForm(){['name','phone','address','date','venue','package','price','paid','notes'].forEach(x=>document.getElementById(x).value='');editing=null}
+function editCustomer(i){let x=customers[i];editing=x.id;Object.entries({name:x.name,phone:x.phone,address:x.address,date:x.date,venue:x.venue,package:x.package,price:x.price,paid:x.paid,notes:x.notes}).forEach(([k,v])=>document.getElementById(k).value=v||'');type.value=x.type;status.value=x.status;window.scrollTo({top:0,behavior:'smooth'})}
+function deleteCustomer(i){if(confirm('এই কাস্টমারটি মুছে ফেলবেন?')){customers.splice(i,1);save()}}
+function addPayment(i){let x=customers[i], amount=prompt('নতুন পেমেন্ট (BDT):');if(amount===null)return;amount=+amount;if(!amount||amount<0)return;let note=prompt('Payment note:','Payment');x.paid+=amount;x.payments=x.payments||[];x.payments.push({date:new Date().toISOString().slice(0,10),amount,note});save()}
+function showTab(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');refresh()}
+function renderCustomers(){
+ let q=(document.getElementById('search')?.value||'').toLowerCase();
+ let arr=customers.map((x,i)=>({x,i})).filter(o=>(o.x.name+' '+o.x.phone+' '+o.x.id).toLowerCase().includes(q));
+ customerList.innerHTML=arr.length?'<table><tr><th>Memo</th><th>Customer</th><th>Event</th><th>Date</th><th>Price</th><th>Paid</th><th>Due</th><th>Action</th></tr>'+arr.map(o=>{let x=o.x,d=x.price-x.paid;return `<tr><td>${x.id}</td><td><b>${x.name}</b><br>${x.phone}</td><td>${x.type}</td><td>${x.date||'-'}</td><td>${money(x.price)}</td><td>${money(x.paid)}</td><td><b>${money(d)}</b></td><td class="actions"><button class="gold" onclick="editCustomer(${o.i})">Edit</button><button onclick="addPayment(${o.i})">Payment</button><button onclick="selectMemo('${x.id}')">Memo</button><button class="danger" onclick="deleteCustomer(${o.i})">Delete</button></td></tr>`}).join('')+'</table>':'<div class="empty">কোনো কাস্টমার নেই</div>';
+}
+function renderEvents(){
+ let q=(eventSearch?.value||'').toLowerCase(), st=eventStatus?.value||'';
+ let arr=customers.filter(x=>(x.name+' '+x.phone+' '+x.type+' '+x.venue).toLowerCase().includes(q)&&(!st||x.status===st));
+ eventList.innerHTML=arr.length?'<table><tr><th>Date</th><th>Customer</th><th>Event</th><th>Venue</th><th>Status</th><th>Due</th></tr>'+arr.sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(x=>`<tr><td>${x.date||'-'}</td><td>${x.name}</td><td>${x.type}</td><td>${x.venue||'-'}</td><td><span class="pill">${x.status}</span></td><td>${money(x.price-x.paid)}</td></tr>`).join('')+'</table>':'<div class="empty">কোনো ইভেন্ট নেই</div>';
+}
+function renderPayments(){
+ let rows=[];customers.forEach(x=>(x.payments||[]).forEach(p=>rows.push({...p,name:x.name,id:x.id})));
+ paymentList.innerHTML=rows.length?'<table><tr><th>Date</th><th>Memo</th><th>Customer</th><th>Amount</th><th>Note</th></tr>'+rows.sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr><td>${p.date}</td><td>${p.id}</td><td>${p.name}</td><td>${money(p.amount)}</td><td>${p.note||''}</td></tr>`).join('')+'</table>':'<div class="empty">কোনো payment নেই</div>';
+}
+function selectMemo(i){selectedMemo=i;showTab('memo');renderMemo()}
+function renderMemo(){
+ let s=document.getElementById('memoSelect');s.innerHTML=customers.map(x=>`<option value="${x.id}" ${x.id==selectedMemo?'selected':''}>${x.name} — ${x.id}</option>`).join('');
+ let x=customers.find(x=>x.id==(selectedMemo||s.value));
+ if(!x){memoBox.innerHTML='<div class="form empty">প্রথমে একজন কাস্টমার যোগ করুন।</div>';return}
+ selectedMemo=x.id;
+ memoBox.innerHTML=`<div class="memo"><div class="memo-head"><h1>চিত্র গ্যালারী</h1><p>PHOTOGRAPHY & CINEMATOGRAPHY</p><p>CEO & Chief Photographer — Hridoy Ahmed Jibon</p><p>Chatalpar, Nasirnagar, Brahmanbaria</p></div>
+ <div class="memo-info"><div><b>Memo No:</b> ${x.id}</div><div><b>Date:</b> ${new Date().toLocaleDateString('en-GB')}</div><div><b>Customer:</b> ${x.name}</div><div><b>Phone:</b> ${x.phone}</div><div><b>Address:</b> ${x.address||'-'}</div><div><b>Event:</b> ${x.type}</div><div><b>Event Date:</b> ${x.date||'-'}</div><div><b>Venue:</b> ${x.venue||'-'}</div></div>
+ <table><tr><th>SL</th><th>Description</th><th>Unit Price</th><th>Amount</th></tr><tr><td>1</td><td>${x.package||'Photography Service'}</td><td>${money(x.price)}</td><td>${money(x.price)}</td></tr></table>
+ <div class="totals"><div><span>Total</span><b>${money(x.price)}</b></div><div><span>Paid</span><b>${money(x.paid)}</b></div><div class="grand"><span>Due</span><b>${money(x.price-x.paid)}</b></div></div>
+ <h4>Terms & Conditions</h4><ol><li>80% of total payment must be paid in advance to confirm the event.</li><li>Client transportation & accommodation cost excluded.</li><li>Chitro Gallery reserves the right to publish/unpublish selected work on social media.</li></ol><p style="margin-top:40px">Customer Signature ____________________ &nbsp;&nbsp;&nbsp; Authorized Signature ____________________</p></div>`;
+}
+function refresh(){
+ cCount.textContent=customers.length;eCount.textContent=customers.length;
+ let totalV=customers.reduce((s,x)=>s+x.price,0),paidV=customers.reduce((s,x)=>s+x.paid,0),dueV=totalV-paidV;
+ total.textContent=money(totalV);due.textContent=money(dueV);rPaid.textContent=money(paidV);rDue.textContent=money(dueV);
+ rCompleted.textContent=customers.filter(x=>x.status==='Completed').length;rConfirmed.textContent=customers.filter(x=>x.status==='Confirmed').length;
+ recent.innerHTML=customers.slice(0,6).map(x=>`<div style="padding:9px 0;border-bottom:1px solid #eee"><b>${x.name}</b> — ${x.type} — ${x.date||'No date'} <span style="float:right">${money(x.price-x.paid)} due</span></div>`).join('')||'<div class="empty">এখনও কোনো বুকিং নেই</div>';
+ reportText.innerHTML=`<p><b>মোট কাস্টমার:</b> ${customers.length}</p><p><b>মোট ব্যবসার মূল্য:</b> ${money(totalV)}</p><p><b>মোট আদায়:</b> ${money(paidV)}</p><p><b>মোট বকেয়া:</b> ${money(dueV)}</p>`;
+ renderCustomers();renderEvents();renderPayments();renderMemo();
+}
+refresh();
+</script>
+</body>
+</html>
